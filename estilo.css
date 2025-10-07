@@ -1,0 +1,118 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: linear-gradient(120deg, gray, rgb(38, 37, 37));
+    overflow: hidden;
+    min-height: 100vh;
+}
+
+main {
+    width: 100%;
+    max-width: 1000px;
+    margin: 100px auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.caixa {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    border-radius: 20px;
+}
+
+.bb {
+    background-color: black;
+    color: aliceblue;
+    width: 200px;
+    height: 200px;
+    border-radius: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    box-shadow: 4px 2px 9px rgb(255, 255, 255);
+
+    /* Animação */
+    opacity: 0;
+    transform: translateY(50px);
+    animation: aparecer 1s ease-out forwards;
+}
+
+/* Animação de entrada */
+@keyframes aparecer {
+    0% {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Atraso nas animações */
+.bb:nth-child(1) {
+    animation-delay: 0.2s;
+}
+.bb:nth-child(2) {
+    animation-delay: 0.4s;
+}
+.bb:nth-child(3) {
+    animation-delay: 0.6s;
+}
+
+.bb h2 {
+    font-size: 100px;
+    font-family: Arial, sans-serif;
+}
+
+.bb p {
+    font-size: 35px;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* -------- Responsividade -------- */
+@media (max-width: 768px) {
+    main {
+        margin: 50px auto;
+    }
+
+    .caixa {
+        flex-direction: column; /* fica um embaixo do outro */
+    }
+
+    .bb {
+        width: 160px;
+        height: 160px;
+    }
+
+    .bb h2 {
+        font-size: 70px;
+    }
+
+    .bb p {
+        font-size: 25px;
+    }
+}
+
+@media (max-width: 480px) {
+    .bb {
+        width: 130px;
+        height: 130px;
+    }
+
+    .bb h2 {
+        font-size: 50px;
+    }
+
+    .bb p {
+        font-size: 20px;
+    }
+}
